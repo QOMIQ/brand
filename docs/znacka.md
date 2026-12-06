@@ -48,10 +48,23 @@ Složka `assets/logo/qq/`:
   webu). Nový render = nahradit `qq-chrom.png` a přegenerovat PNG
   (`docs/socialni-site.md`).
 
+## Logo ve Filament adminu
+
+`assets/logo/qomiq-symbol.svg` (QQ), `qomiq-wordmark.svg` (QOMIQ) a
+`favicon.svg` mají novou značku, stejnou jako `assets/logo/qq/`, jen
+upravenou pro plugin: `currentColor`, popisek pro čtečky, masky s id
+`qomiq-symbol-mask-a/-b`. Favicon je průhledný (`#121212`, v tmavém režimu
+prohlížeče `#f4f4f2`), tah 88 / maska 136 jako dlaždice kvůli 16 px.
+
+- `Logo::symbol()` dává každému vložení na stránce vlastní id masek
+  (`qomiq-symbol`, `qomiq-symbol-2`…): Filament kreslí logo v sidebaru
+  i v horní liště a shodná id by řez svázala se skrytou kopií.
+- Symbol v hlavičce má výšku 2rem (QQ leží ve čtverci úhlopříčně, menší
+  vedle tučného názvu klienta působí slabě).
+- Projekty, které čtou soubory přímo (`Logo::path('qomiq-symbol.svg')`,
+  faktury v QOMIQ/eshop), dostanou nové logo po `composer update`.
+
 ## Co ještě zůstává ve starém vzhledu
 
-Filament téma (`tokens.css`, `resources/css/filament.css`) a loga
-`assets/logo/qomiq-symbol.svg`, `qomiq-wordmark.svg` jsou pořád monochrom
-„inkoust na papíře“ se starým logem z CorelDRAW. Používají je admini
-projektů přes Composer; převod na nové logo je samostatná změna (nový tag,
-`composer update` v projektech, kontrola v reálném adminu).
+Filament téma (`tokens.css`, `resources/css/filament.css`) je pořád monochrom
+„inkoust na papíře“, jen logo je nové.
