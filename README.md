@@ -4,8 +4,8 @@ Loga, barvy a písmo QOMIQ na jednom místě, podklady pro sociální sítě
 a Filament téma pro adminy projektů (náš superadmin i admin pro klienty).
 
 ```
-assets/logo/qq/     značka QQ, wordmark QOMIQ, limetková dlaždice, 3D chrom render a smyčka (aktuální vzhled)
-assets/logo/        qomiq-symbol.svg, qomiq-wordmark.svg, favicon.svg (staré logo, Filament)
+assets/logo/qq/     značka QQ, wordmark QOMIQ, limetková dlaždice, 3D chrom render a smyčka (aktuální vzhled, i Filament)
+assets/logo/        qomiq-symbol.svg, qomiq-wordmark.svg, favicon.svg (staré logo, jen kvůli zpětné kompatibilitě)
 assets/social/      LinkedIn bannery, profilovky, šablony příspěvků (SVG + PNG)
 assets/tisk/        vizitky (SVG + PDF do tiskárny + PNG náhled)
 assets/email/       e-mailový podpis (HTML pro Daniela a Šimona, limetková dlaždice)
@@ -21,7 +21,7 @@ src/                QomiqBrand (Filament plugin), Palette, Logo
 ## Dokumentace
 
 - [docs/znacka.md](docs/znacka.md): vzhled značky („chrome on black“): barvy,
-  písmo, logo, co je ještě ve starém vzhledu
+  písmo, logo, co je ještě ve starém vzhledu, logo ve Filamentu
 - [docs/socialni-site.md](docs/socialni-site.md): bannery, profilovky, šablony
   příspěvků, story video, jak udělat nový příspěvek a export
 - [docs/email-podpis.md](docs/email-podpis.md): e-mailový podpis, jak ho vložit do Gmailu, Apple Mailu a Outlooku
@@ -73,7 +73,8 @@ takže Composer ho stáhne v CI, při nasazení i na serveru bez tokenu.
    ```
 
 Plugin nastaví barvy (monochrom, `primary` = inkoust), písmo, logo pro
-světlý i tmavý režim, favicon a QOMIQ credit v patičce i na přihlášení.
+světlý i tmavý režim (značka QQ / wordmark QOMIQ z `assets/logo/qq`),
+favicon (limetková dlaždice QQ) a QOMIQ credit v patičce i na přihlášení.
 Přepíše i výchozí vzhled jiného panelu (Lunar).
 
 ## Vývoj

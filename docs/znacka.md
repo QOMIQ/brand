@@ -48,10 +48,24 @@ Složka `assets/logo/qq/`:
   webu). Nový render = nahradit `qq-chrom.png` a přegenerovat PNG
   (`docs/socialni-site.md`).
 
+## Logo ve Filament adminu
+
+Plugin (`src/Logo.php`, `resources/views/logo.blade.php`) bere logo
+z `assets/logo/qq`: v hlavičce s klientem značka `qq.svg` (výška 2rem, QQ leží
+ve čtverci úhlopříčně, menší by vedle tučného názvu klienta působila slabě),
+bez klienta wordmark `qomiq.svg`, stejně na přihlášení. Credit v patičce má
+značku QQ, favicon je limetková dlaždice `qq-dlazdice.svg` (kreslená pro 16 px,
+čitelná na světlé i tmavé liště). Barva inline log je `currentColor`.
+
+- `qq.svg` má masky s id `a`/`b`. `Logo::symbol()` jim při každém vložení dá
+  unikátní prefix, jinak by se značky v hlavičce, sidebaru a creditu na jedné
+  stránce pletly. Doplní i `role="img" aria-label="QOMIQ"`.
+- Staré `assets/logo/qomiq-symbol.svg`, `qomiq-wordmark.svg`, `favicon.svg`
+  zůstávají: QOMIQ/eshop je čte přímo (`Logo::path('qomiq-symbol.svg')`
+  v patičce faktur). Smazat je až projekty přejdou na `Logo::path('qq/qq.svg')`.
+
 ## Co ještě zůstává ve starém vzhledu
 
-Filament téma (`tokens.css`, `resources/css/filament.css`) a loga
-`assets/logo/qomiq-symbol.svg`, `qomiq-wordmark.svg` jsou pořád monochrom
-„inkoust na papíře“ se starým logem z CorelDRAW. Používají je admini
-projektů přes Composer; převod na nové logo je samostatná změna (nový tag,
-`composer update` v projektech, kontrola v reálném adminu).
+Filament téma (`tokens.css`, `resources/css/filament.css`) je pořád monochrom
+„inkoust na papíře“, jen logo je nové. Faktury v QOMIQ/eshop mají starý symbol
+(čtou `assets/logo/qomiq-symbol.svg`).

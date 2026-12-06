@@ -44,7 +44,8 @@
     color: var(--qomiq-ink);
 }
 .qomiq-logo__wordmark { height: 1.1rem; width: auto; }
-.qomiq-logo__symbol { height: 1.75rem; width: auto; flex-shrink: 0; }
+/* QQ leží v čtverci úhlopříčně, opticky menší než starý symbol: plná výška hlavičky. */
+.qomiq-logo__symbol { height: 2rem; width: auto; flex-shrink: 0; }
 .qomiq-logo__client {
     font-weight: 800;
     font-size: 1.05rem;

@@ -1,6 +1,7 @@
 <?php
 
 use Filament\Panel;
+use Qomiq\Brand\Logo;
 use Qomiq\Brand\Palette;
 use Qomiq\Brand\QomiqBrand;
 
@@ -24,7 +25,9 @@ it('bez klienta je v hlavicce slovni znacka QOMIQ', function () {
 
     expect($panel->getBrandName())->toBe('QOMIQ')
         ->and((string) $panel->getBrandLogo()->toHtml())->toContain('qomiq-logo__wordmark')
-        ->not->toContain('qomiq-logo__client');
+        ->toContain('viewBox="-4 -4 2312 506"')
+        ->not->toContain('qomiq-logo__client')
+        ->not->toContain('qomiq-logo__symbol');
 });
 
 it('s klientem je v hlavicce symbol a nazev klienta', function () {
@@ -33,6 +36,8 @@ it('s klientem je v hlavicce symbol a nazev klienta', function () {
 
     expect($panel->getBrandName())->toBe('Veronia Candles')
         ->and($logo)->toContain('qomiq-logo__symbol')
+        ->toContain('viewBox="120 120 760 760"')
+        ->not->toContain('qomiq-logo__wordmark')
         ->toContain('<span class="qomiq-logo__client">Veronia Candles</span>');
 });
 
@@ -60,7 +65,7 @@ it('nastavi Montserrat z Bunny Fonts vcetne vahy 900, favicon a barvy', function
         ->and($panel->getFontUrl())->toBe(QomiqBrand::FONT_URL)
         ->toStartWith('https://fonts.bunny.net/')
         ->toContain('900')
-        ->and($panel->getFavicon())->toStartWith('data:image/svg+xml;base64,')
+        ->and($panel->getFavicon())->toBe(Logo::faviconDataUri())
         ->and($panel->getColors()['primary'])->toBe(Palette::INK)
         ->and($panel->getColors()['gray'])->toBe(Palette::GRAY)
         ->and($panel->getColors())->toHaveKeys(['danger', 'success', 'warning', 'info']);
@@ -79,7 +84,8 @@ it('credit odkazuje na qomiq.cz v nove zalozce bezpecne', function () {
         ->toContain('<span class="qomiq-credit__brand">QOMIQ.cz</span>')
         ->toContain('href="https://qomiq.cz"')
         ->toContain('rel="noopener noreferrer"')
-        ->toContain('qomiq-credit__mark');
+        ->toContain('qomiq-credit__mark')
+        ->toContain('viewBox="120 120 760 760"');
 });
 
 it('tema importuje tokeny a styluje logo i credit', function () {
