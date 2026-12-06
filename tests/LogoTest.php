@@ -36,10 +36,20 @@ it('favicon je data URI se svetlou variantou pro tmavy rezim', function () {
 });
 
 it('masky symbolu maji id s prefixem, credit vlastni', function () {
-    expect((string) Logo::symbol())->toContain('id="qomiq-symbol-mask-a"')->toContain('url(#qomiq-symbol-mask-b)')
-        ->not->toMatch('/id="[ab]"/')
-        ->and((string) Logo::symbol(idPrefix: 'qomiq-credit'))->toContain('id="qomiq-credit-mask-a"')
-        ->toContain('url(#qomiq-credit-mask-b)')->not->toContain('qomiq-symbol-mask-');
+    expect((string) Logo::symbol(idPrefix: 'test-a'))->toContain('id="test-a-mask-a"')->toContain('url(#test-a-mask-b)')
+        ->not->toMatch('/id="[ab]"/')->not->toContain('qomiq-symbol-mask-')
+        ->and((string) Logo::symbol())->toMatch('/id="qomiq-symbol(-\d+)?-mask-a"/')
+        ->and((string) Logo::symbol(idPrefix: 'qomiq-credit'))->toMatch('/id="qomiq-credit(-\d+)?-mask-a"/');
+});
+
+it('kazde vlozeni symbolu na strance ma vlastni id masek', function () {
+    // Filament kreslí logo v sidebaru i v horní liště.
+    $first = (string) Logo::symbol(idPrefix: 'test-b');
+    $second = (string) Logo::symbol(idPrefix: 'test-b');
+
+    expect($first)->toContain('id="test-b-mask-a"')->toContain('url(#test-b-mask-a)')
+        ->and($second)->toContain('id="test-b-2-mask-a"')->toContain('url(#test-b-2-mask-b)')
+        ->not->toContain('"test-b-mask-');
 });
 
 it('vlozi tridu do inline SVG a escapuje ji', function () {

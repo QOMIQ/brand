@@ -10,6 +10,9 @@ use Illuminate\Support\HtmlString;
  */
 final class Logo
 {
+    /** @var array<string, int> kolikrát byl prefix id masek použit (hlavička je v sidebaru i liště) */
+    private static array $idPrefixes = [];
+
     /**
      * @param  bool  $decorative  vedle textu se značkou: skrýt čtečkám (aria-hidden), ať se název neopakuje
      * @param  string  $idPrefix  prefix id masek, ať se dvě značky na jedné stránce (hlavička, credit) nepletou
@@ -18,7 +21,13 @@ final class Logo
     {
         $svg = (string) self::inline('qomiq-symbol.svg', $class, $decorative);
 
-        return new HtmlString(str_replace('qomiq-symbol-mask-', e($idPrefix).'-mask-', $svg));
+        // Každé vložení na stránce má vlastní id masek: první prefix beze změny,
+        // další s pořadím (-2, -3…). Shodná id by url(#…) svázala s první
+        // značkou, a když je ta skrytá (sidebar na mobilu), zmizí řez i v druhé.
+        $count = self::$idPrefixes[$idPrefix] = (self::$idPrefixes[$idPrefix] ?? 0) + 1;
+        $prefix = $count === 1 ? $idPrefix : $idPrefix.'-'.$count;
+
+        return new HtmlString(str_replace('qomiq-symbol-mask-', e($prefix).'-mask-', $svg));
     }
 
     public static function wordmark(string $class = ''): HtmlString

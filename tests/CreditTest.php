@@ -73,8 +73,9 @@ it('React, HTML i Blade credit maji stejny aktualni symbol z qomiq.cz', function
         ->and(symbolShapes($source))->toBe($blade)
         ->and($source)->toContain('viewBox="120 120 760 760"')
         ->toContain('stroke="currentColor"')
-        ->toContain('id="qomiq-credit-mask-a"')->toContain('url(#qomiq-credit-mask-a)')
-        ->toContain('id="qomiq-credit-mask-b"')->toContain('url(#qomiq-credit-mask-b)')
+        // Blade: Logo::symbol() číslí další vložení na stránce (-2, -3…), test renderuje víckrát.
+        ->toMatch('/id="qomiq-credit(-\d+)?-mask-a".*url\(#qomiq-credit(-\d+)?-mask-a\)/s')
+        ->toMatch('/id="qomiq-credit(-\d+)?-mask-b".*url\(#qomiq-credit(-\d+)?-mask-b\)/s')
         ->not->toMatch('/id="[ab]"/')
         ->not->toContain('17.386 17.3 65.2 65.2');
 })->with(['QomiqCredit.jsx', 'qomiq-credit.html', 'credit.blade.php']);

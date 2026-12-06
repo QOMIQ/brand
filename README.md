@@ -5,7 +5,7 @@ a Filament téma pro adminy projektů (náš superadmin i admin pro klienty).
 
 ```
 assets/logo/qq/     značka QQ, wordmark QOMIQ, limetková dlaždice, 3D chrom render a smyčka (aktuální vzhled)
-assets/logo/        qomiq-symbol.svg, qomiq-wordmark.svg, favicon.svg (staré logo, Filament)
+assets/logo/        qomiq-symbol.svg, qomiq-wordmark.svg, favicon.svg (nové logo QQ pro Filament a Blade credit, currentColor)
 assets/social/      LinkedIn bannery, profilovky, šablony příspěvků (SVG + PNG)
 assets/tisk/        vizitky (SVG + PDF do tiskárny + PNG náhled)
 assets/email/       e-mailový podpis (HTML pro Daniela a Šimona, limetková dlaždice)
